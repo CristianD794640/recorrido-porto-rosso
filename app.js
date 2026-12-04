@@ -115,8 +115,9 @@ root.traverse(o => {
     const n = name.toLowerCase();
     if (n.includes('vidrio')) {
       const copas = n.includes('copas');          // copas y vasos del bar: algo más visibles que los ventanales
-      o.material = new THREE.MeshStandardMaterial({ color: copas ? 0xf6fbfc : 0xeef6fa, metalness: 0,
-        roughness: copas ? 0.02 : 0.04, transparent: true, opacity: copas ? 0.32 : 0.14, depthWrite: false });
+      const esm = n.includes('esmerilado');       // vidrio esmerilado de los baños (video 30-nov)
+      o.material = new THREE.MeshStandardMaterial({ color: esm ? 0xe9eef0 : copas ? 0xf6fbfc : 0xeef6fa, metalness: 0,
+        roughness: esm ? 0.6 : copas ? 0.02 : 0.04, transparent: true, opacity: esm ? 0.86 : copas ? 0.32 : 0.14, depthWrite: esm });
       collide.push(o);
     } else if (n.includes('led')) {
       o.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 3.8, 3.4) });
