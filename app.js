@@ -63,7 +63,7 @@ document.getElementById('f-area').textContent = plan.area_total.toLocaleString('
 const dollBg = new THREE.Color(0x2b2724);
 let skyBg = scene.background;
 try {
-  const sky = texLoader.load('sky.jpg');
+  const sky = texLoader.load('sky_amanecer.jpg');   // 10-dic: amanecer con mar al fondo (BLENDER/make_sky_amanecer.py)
   sky.mapping = THREE.EquirectangularReflectionMapping;
   sky.colorSpace = THREE.SRGBColorSpace;
   scene.background = skyBg = sky;
@@ -284,6 +284,52 @@ function setView(px, py, headingDeg) {
   player.yaw = THREE.MathUtils.degToRad(headingDeg - 90);
   player.pitch = -0.05;
 }
+// ------------------------------------------------------------------ mar a lo lejos (10-dic)
+// Sector de mar sobre el terreno lejano, visto desde el balcon; colores iguales a los del panorama
+// (BLENDER/make_sky_amanecer.py) para que el mar continue sin costura hasta el horizonte.
+{
+  const SOL = 215, DE = 195, A = 300, BORDE = 8, CX = 2.3, CY = 0.8, Y = -29.0, OJO = 1.6;
+  const R0 = 210, R1 = 395, NR = 40, NA = 140;
+  const ss = (e0, e1, x) => { const t = Math.min(Math.max((x - e0) / (e1 - e0), 0), 1); return t * t * (3 - 2 * t); };
+  const dif = (a, b) => ((a - b + 540) % 360) - 180;
+  const mix = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t);
+  function colorMar(e, rumbo) {
+    const t = Math.pow(Math.min(Math.max(-e / 4.5, 0), 1), 0.6);
+    let col = mix([168, 186, 198], [78, 126, 163], t);
+    col = mix(col, [52, 98, 140], ss(4.5, 12, -e));
+    const dh = Math.abs(dif(rumbo, SOL)), ancho = 0.8 + 2.5 * Math.min(Math.max(-e, 0), 8) / 4;
+    const g = Math.exp(-((dh / ancho) ** 2)) * Math.exp(Math.max(e, -20) / 3);
+    return col.map((v, i) => Math.min(255, v + [255, 190, 120][i] * 0.85 * g));
+  }
+  const pos = [], colr = [], idx = [], tmp = new THREE.Color();
+  for (let i = 0; i <= NR; i++) {
+    const r = R0 * Math.pow(R1 / R0, i / NR);
+    for (let j = 0; j <= NA; j++) {
+      const h = DE - BORDE + (A - DE + 2 * BORDE) * j / NA, hr = THREE.MathUtils.degToRad(h);
+      const x = CX + r * Math.cos(hr), y = CY + r * Math.sin(hr);
+      pos.push(x, Y, -y);
+      const rgb = colorMar(-THREE.MathUtils.radToDeg(Math.atan2(OJO - Y, r)), h);   // elevacion vista desde el ojo
+      tmp.setRGB(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255, THREE.SRGBColorSpace);
+      const alfa = ss(0, BORDE, dif(h, DE)) * ss(0, BORDE, dif(A, h)) * ss(R0, R0 + 35, r);
+      colr.push(tmp.r, tmp.g, tmp.b, alfa);
+    }
+  }
+  for (let i = 0; i < NR; i++) for (let j = 0; j < NA; j++) {
+    const a0 = i * (NA + 1) + j, b0 = a0 + NA + 1;
+    idx.push(a0, b0, a0 + 1, a0 + 1, b0, b0 + 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(colr, 4));
+  g.setIndex(idx);
+  const mar = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false,
+    side: THREE.DoubleSide, toneMapped: false, fog: false }));
+  mar.name = 'Mar';
+  mar.renderOrder = -1;
+  scene.add(mar);
+  outside.push(mar);
+}
+
 setView(...plan.start);
 if (qs.has('debug')) window.__tour = { scene, camera, setView, player, walkTo: (x, z) => walkTo(x, z), setFurniture: on => setFurniture(on), nav: () => NAV };   // para capturas automáticas
 

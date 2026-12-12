@@ -13,8 +13,8 @@
    "albedo": null,
    "color": [
     0.8399999737739563,
-    0.8199999928474426,
-    0.7799999713897705
+    0.8299999833106995,
+    0.800000011920929
    ],
    "light": "tex/light_1.png",
    "light_vacio": "tex/light_1_v.png",
@@ -70,87 +70,33 @@
   }
  ],
  "nobake": [
-  "PBR_Aluminio_natural",
   "PBR_Vidrio",
   "PBR_Vidrio_esmerilado",
   "PBR_Cromo",
-  "PBR_Vidrio_copas_MUEBLE",
+  "PBR_Aluminio_natural",
   "PBR_Acero_inoxidable",
+  "PBR_Vidrio_copas_MUEBLE",
   "PBR_Acero_inoxidable_MUEBLE",
   "PBR_Cromo_MUEBLE",
   "PBR_Luz_LED"
  ],
  "doors": [
   {
-   "ref": "V9",
-   "leaf": "BAKE_2_puerta_V9",
-   "handle": "DOORH_V9",
+   "ref": "V17b",
+   "leaf": "BAKE_2_puerta_V17b",
+   "handle": "DOORH_V17b",
    "pivot": [
-    5.531000000000001,
-    8.861
+    6.331,
+    9.782
    ],
    "close": -1.5707963267948966,
    "c": [
-    5.846,
-    8.791
+    6.646000000000001,
+    9.712
    ],
    "n": [
     0.0,
     1.0
-   ]
-  },
-  {
-   "ref": "V11",
-   "leaf": "BAKE_2_puerta_V11",
-   "handle": "DOORH_V11",
-   "pivot": [
-    6.6557,
-    3.0355000000000003
-   ],
-   "close": -1.5707963267948966,
-   "c": [
-    6.7257,
-    3.3505000000000003
-   ],
-   "n": [
-    -1.0,
-    0.0
-   ]
-  },
-  {
-   "ref": "V12",
-   "leaf": "BAKE_2_puerta_V12",
-   "handle": "DOORH_V12",
-   "pivot": [
-    8.731,
-    4.82
-   ],
-   "close": 1.5707963267948966,
-   "c": [
-    9.095749999999999,
-    4.888
-   ],
-   "n": [
-    0.0,
-    -1.0
-   ]
-  },
-  {
-   "ref": "V13",
-   "leaf": "BAKE_2_puerta_V13",
-   "handle": "DOORH_V13",
-   "pivot": [
-    6.8307,
-    4.82
-   ],
-   "close": 1.5707963267948966,
-   "c": [
-    7.195600000000001,
-    4.888
-   ],
-   "n": [
-    0.0,
-    -1.0
    ]
   },
   {
@@ -172,62 +118,26 @@
    ]
   },
   {
-   "ref": "V17b",
-   "leaf": "BAKE_2_puerta_V17b",
-   "handle": "DOORH_V17b",
+   "ref": "V11",
+   "leaf": "BAKE_3_puerta_V11",
+   "handle": "DOORH_V11",
    "pivot": [
-    6.331,
-    9.782
+    6.6557,
+    3.0355000000000003
    ],
    "close": -1.5707963267948966,
    "c": [
-    6.646000000000001,
-    9.712
+    6.7257,
+    3.3505000000000003
    ],
    "n": [
-    0.0,
-    1.0
-   ]
-  },
-  {
-   "ref": "V19",
-   "leaf": "BAKE_2_puerta_V19",
-   "handle": "DOORH_V19",
-   "pivot": [
-    9.6355,
-    5.2545
-   ],
-   "close": 1.5707963267948966,
-   "c": [
-    9.5655,
-    5.61735
-   ],
-   "n": [
-    1.0,
+    -1.0,
     0.0
    ]
   },
   {
-   "ref": "V20",
-   "leaf": "BAKE_2_puerta_V20",
-   "handle": "DOORH_V20",
-   "pivot": [
-    12.128,
-    6.329
-   ],
-   "close": -1.5707963267948966,
-   "c": [
-    12.44425,
-    6.259
-   ],
-   "n": [
-    0.0,
-    1.0
-   ]
-  },
-  {
    "ref": "V21",
-   "leaf": "BAKE_2_puerta_V21",
+   "leaf": "BAKE_3_puerta_V21",
    "handle": "DOORH_V21",
    "pivot": [
     10.1205,
@@ -244,8 +154,44 @@
    ]
   },
   {
+   "ref": "V20",
+   "leaf": "BAKE_3_puerta_V20",
+   "handle": "DOORH_V20",
+   "pivot": [
+    12.128,
+    6.329
+   ],
+   "close": -1.5707963267948966,
+   "c": [
+    12.44425,
+    6.259
+   ],
+   "n": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "V13",
+   "leaf": "BAKE_4_puerta_V13",
+   "handle": "DOORH_V13",
+   "pivot": [
+    6.8307,
+    4.82
+   ],
+   "close": 1.5707963267948966,
+   "c": [
+    7.195600000000001,
+    4.888
+   ],
+   "n": [
+    0.0,
+    -1.0
+   ]
+  },
+  {
    "ref": "C2",
-   "leaf": "BAKE_2_puerta_C2",
+   "leaf": "BAKE_4_puerta_C2",
    "handle": "DOORH_C2",
    "pivot": [
     9.637,
@@ -260,7 +206,43 @@
     1.0,
     0.0
    ]
+  },
+  {
+   "ref": "V12",
+   "leaf": "BAKE_4_puerta_V12",
+   "handle": "DOORH_V12",
+   "pivot": [
+    8.731,
+    4.82
+   ],
+   "close": 1.5707963267948966,
+   "c": [
+    9.095749999999999,
+    4.888
+   ],
+   "n": [
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "ref": "V19",
+   "leaf": "BAKE_4_puerta_V19",
+   "handle": "DOORH_V19",
+   "pivot": [
+    9.6355,
+    5.2545
+   ],
+   "close": 1.5707963267948966,
+   "c": [
+    9.5655,
+    5.61735
+   ],
+   "n": [
+    1.0,
+    0.0
+   ]
   }
  ],
- "light_scale": 14.854846534729013
+ "light_scale": 15.217642312049847
 }
