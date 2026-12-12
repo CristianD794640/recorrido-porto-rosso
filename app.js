@@ -43,11 +43,12 @@ const texLoader = new THREE.TextureLoader(manager);
 const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
 const gltfLoader = new GLTFLoader(manager).setDRACOLoader(draco);
 
+let VER = '';
 const texPromises = [];
 function tex(path, srgb = true) {
   let ok, ko;
   texPromises.push(new Promise(r => { ok = r; ko = r; }));
-  const t = texLoader.load(path.replace(/^tex\//, TEXDIR), ok, undefined, () => { console.warn('Falta', path); ko(); });
+  const t = texLoader.load(path.replace(/^tex\//, TEXDIR) + VER, ok, undefined, () => { console.warn('Falta', path); ko(); });
   t.flipY = false;
   t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.LinearSRGBColorSpace;
   t.anisotropy = maxAniso;
@@ -55,9 +56,11 @@ function tex(path, srgb = true) {
 }
 
 const [meta, plan] = await Promise.all([
-  fetch('bake_meta.json').then(r => r.json()),
+  fetch('bake_meta.json', { cache: 'no-cache' }).then(r => r.json()),
   fetch('plan.json').then(r => r.json()),
 ]);
+// 12-dic: cada horneado trae su propia escala de luz; sirve de version para que el navegador no use texturas viejas
+VER = '?v=' + Math.round((meta.light_scale || 0) * 1e6);
 document.getElementById('f-area').textContent = plan.area_total.toLocaleString('es-CO');
 
 const dollBg = new THREE.Color(0x2b2724);
@@ -69,7 +72,7 @@ try {
   scene.background = skyBg = sky;
 } catch (e) { /* sin panorama: color de fondo */ }
 
-const gltf = await gltfLoader.loadAsync('apto.glb');
+const gltf = await gltfLoader.loadAsync('apto.glb' + VER);
 const root = gltf.scene;
 scene.add(root);
 root.updateMatrixWorld(true);
@@ -201,7 +204,7 @@ function loadVacio() {
   if (!vacioReady) {
     const loader = new THREE.TextureLoader();
     vacioReady = Promise.all(vacio.map(v => new Promise(res => {
-      loader.load(v.path.replace(/^tex\//, TEXDIR), t => {
+      loader.load(v.path.replace(/^tex\//, TEXDIR) + VER, t => {
         t.flipY = false; t.colorSpace = THREE.LinearSRGBColorSpace; t.anisotropy = maxAniso; v.tex = t; res();
       }, undefined, () => { v.tex = v.full; res(); });
     })));
