@@ -169,8 +169,14 @@ for (const o of mirrors) {
     textureWidth: tw, textureHeight: Math.min(2 * tw, Math.round(tw * h / Math.max(w, 0.1))),
     color: 0xb9bcbe, clipBias: 0.003 });
   const draw = refl.onBeforeRender;
+  let last = -1e9;
   refl.onBeforeRender = function (rend, scn, cam) {
-    if (inReflect || cam.position.distanceTo(this.position) > 7) return;
+    if (inReflect) return;
+    // lejos (más de 7 m) se refresca una vez por segundo: antes no se dibujaba nunca y, visto desde
+    // otro espacio sin haber pasado cerca, el espejo salía negro (baño social desde el comedor, 15-dic)
+    const now = performance.now();
+    if (cam.position.distanceTo(this.position) > 7 && now - last < 1000) return;
+    last = now;
     inReflect = true;
     try { draw.call(this, rend, scn, cam); } finally { inReflect = false; }
   };
